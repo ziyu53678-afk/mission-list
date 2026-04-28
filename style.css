@@ -1,0 +1,111 @@
+:root {
+    --font-serif: 'Noto Serif SC', serif;
+    --font-title: 'ZCOOL XiaoWei', serif;
+}
+
+/* Base Styles */
+body {
+    font-family: var(--font-serif);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dark body {
+    background-color: #1c1917;
+    color: #e7e5e4;
+}
+
+.font-title {
+    font-family: var(--font-title);
+}
+
+/* Glassmorphism & Cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+}
+
+.dark .glass-card {
+    background: rgba(41, 37, 36, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.shadow-soft {
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+}
+
+/* Animations */
+@keyframes slow-pulse {
+    0%, 100% { opacity: 0.3; transform: scale(1) translate(0, 0); }
+    33% { opacity: 0.5; transform: scale(1.1) translate(5%, 5%); }
+    66% { opacity: 0.4; transform: scale(0.9) translate(-5%, 2%); }
+}
+
+.animate-slow-pulse {
+    animation: slow-pulse 15s ease-in-out infinite;
+}
+
+/* Page Transitions */
+.page-fade-enter-active, .page-fade-leave-active {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.page-fade-enter-from {
+    opacity: 0;
+    transform: translateY(20px);
+}
+.page-fade-leave-to {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+.fade-enter-active, .fade-leave-active {
+    transition: opacity 0.3s ease;
+}
+.fade-enter-from, .fade-leave-to {
+    opacity: 0;
+}
+
+/* Custom Utilities */
+[v-cloak] {
+    display: none;
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.healing-filter {
+    filter: sepia(0.15) contrast(0.95) brightness(1.02) saturate(0.85);
+    transition: filter 0.5s ease;
+}
+
+.healing-filter:hover {
+    filter: none;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .glass-card {
+        background: rgba(255, 255, 255, 0.6);
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+.dark ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.05);
+}
